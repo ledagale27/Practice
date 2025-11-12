@@ -22,6 +22,16 @@ def check_root_full():
 
 
 def main():
+	checks =[
+		(check_reboot, "Pending Reboot"),
+		(check_root_full, "Root partition full"),
+	]
+	
+	for check, msg in checks:
+		if check():
+			print(msg)
+			sys.exit(1)
+
 	if check_reboot():
 		print("Pending Reboot.")
 		sys.exit(1)
